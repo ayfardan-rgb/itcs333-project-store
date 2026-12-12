@@ -46,10 +46,33 @@
         #orderDetail {
             display: none;
         }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #1a4f8a;
+        }
+
+        nav a {
+            color: #1a4f8a;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
     </style>
 </head>
 
 <body>
+
+    <nav aria-label="Main">
+        <a href="/index.html">Home</a>
+        <a href="/m2_catalog/index.html">Catalog</a>
+        <a href="/m3_cart/index.html">Cart</a>
+        <a href="/m1_auth/index.html">Login</a>
+    </nav>
 
     <h1>Checkout &amp; Orders</h1>
 
@@ -58,7 +81,6 @@
     <h2>Checkout</h2>
     <p>Place an order with everything in your cart.</p>
     <button id="checkoutBtn">Place Order</button>
-    <a href="../m3_cart/index.html">Back to cart</a>
     <p id="message" class="message"></p>
 
     <h2>My Orders</h2>

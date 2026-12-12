@@ -1,11 +1,10 @@
 'use strict';
 
-// Load the logged-in user's order history into the table
 async function loadOrders() {
 
     const res = await apiFetch('/api/orders');
 
-    if (!res) return;   // apiFetch already showed a banner (503 / network)
+    if (!res) return;
 
     if (res.status === 401) {
         showBanner('Please log in to see your orders.');
@@ -42,35 +41,51 @@ async function loadOrders() {
     });
 }
 
-// Checkout: turn the cart into an order
 async function checkout() {
 
+    const button = document.getElementById('checkoutBtn');
+    const message = document.getElementById('message');
+
     hideBanner();
-    document.getElementById('message').textContent = '';
+    message.textContent = '';
 
-    const res = await apiFetch('/api/orders', { method: 'POST' });
+    button.disabled = true;
+    button.textContent = 'Placing order...';
 
-    if (!res) return;
+    try {
+        const res = await apiFetch('/api/orders', { method: 'POST' });
 
-    const body = await res.json();
+        if (!res) return;
 
-    if (res.status === 201) {
-        document.getElementById('message').textContent =
-            'Order #' + body.id + ' placed. Total: $' + Number(body.total).toFixed(2);
-        loadOrders();
-        showOrder(body.id);
-    } else if (body.error === 'CART_EMPTY') {
-        showBanner('Your cart is empty.');
-    } else if (body.error === 'INSUFFICIENT_STOCK') {
-        showBanner('Not enough stock for product #' + body.product_id + '.');
-    } else if (body.error === 'AUTH_REQUIRED') {
-        showBanner('Please log in first.');
-    } else {
-        showBanner('Unable to place order.');
+        let body = {};
+        try {
+            body = await res.json();
+        } catch (e) {
+            body = {};
+        }
+
+        if (res.status === 201) {
+            message.textContent =
+                'Order #' + body.id + ' placed. Total: $' + Number(body.total).toFixed(2);
+            loadOrders();
+            showOrder(body.id);
+        } else if (body.error === 'CART_EMPTY') {
+            showBanner('Your cart is empty.');
+        } else if (body.error === 'INSUFFICIENT_STOCK') {
+            showBanner('Not enough stock for product #' + body.product_id + '.');
+        } else if (body.error === 'AUTH_REQUIRED') {
+            showBanner('Please log in first.');
+        } else {
+            showBanner('Unable to place order. Please try again.');
+        }
+    } catch (e) {
+        showBanner('Unable to place order. Please try again.');
+    } finally {
+        button.disabled = false;
+        button.textContent = 'Place Order';
     }
 }
 
-// Show one order with its items
 async function showOrder(id) {
 
     hideBanner();
