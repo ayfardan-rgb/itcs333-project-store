@@ -4,38 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Marketplace - Catalog</title>
+    <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-    <header>
-        <h1>Campus Marketplace</h1>
-        <p>Browse our products</p>
-
-        <nav class="main-navigation">
-            <a href="/index.html">Home</a>
-            <a href="/m1_auth/index.html">Login</a>
-            <a href="/m3_cart/index.html">Cart</a>
-            <a href="/m4_orders/index.html">Orders</a>
-        </nav>
-    </header>
+  <header>
+    <div class="bar">
+      <a class="brand" href="/">Campus <span>Marketplace</span></a>
+      <nav id="nav" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/m2_catalog/index.html" aria-current="page">Catalog</a>
+        <a href="/m3_cart/index.html">Cart</a>
+        <a href="/m4_orders/index.html">Orders</a>
+        <a href="/m1_auth/index.html">Account</a>
+      </nav>
+    </div>
+  </header>
 
     <main>
-        <div id="error-banner" class="error-banner"></div>
+        <div id="error-banner" class="error-banner" role="alert"></div>
 
         <div id="cart-message" class="cart-message" role="status"></div>
 
         <section class="catalog">
-            <h2>Products Catalog</h2>
+            <h1>Product Catalog</h1>
 
             <div class="filters">
                 <input
                     type="text"
-                    id="search-input"
+                    id="search-input" aria-label="Search products"
                     placeholder="Search products..."
                 >
 
-                <select id="category-filter">
+                <select id="category-filter" aria-label="Category">
                     <option value="">All Categories</option>
                 </select>
 
@@ -48,7 +49,7 @@
         </section>
 
         <section id="product-details" class="product-details" hidden>
-            <h2>Product Details</h2>
+            <h1>Product Details</h1>
 
             <div id="details-content"></div>
 
