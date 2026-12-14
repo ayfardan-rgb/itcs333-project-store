@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My Orders | Campus Marketplace</title>
-
-    <link rel="stylesheet" href="/theme.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Campus Marketplace</title>
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
   <header>
     <div class="bar">
@@ -23,60 +22,66 @@
   </header>
 
   <main>
-    <h1>Checkout &amp; Orders</h1>
+    <h1>Checkout</h1>
+
+    <div class="tabs">
+      <a href="/m4_orders/index.html" aria-current="page">Checkout</a>
+      <a href="/m4_orders/orders.html">My Orders</a>
+    </div>
 
     <div id="error-banner" class="error-banner" role="alert"></div>
 
     <section class="panel">
-      <h2>Checkout</h2>
-      <p>Place an order with everything in your cart.</p>
-      <button id="checkoutBtn">Place Order</button>
-      <p id="message" class="message" role="status"></p>
-    </section>
+      <div class="panel-header">
+        <h2>Order Summary</h2>
+        <a href="/m3_cart/index.html">Edit cart</a>
+      </div>
 
-    <section class="panel">
-      <h2>Order History</h2>
-
-      <div class="table-wrap" tabindex="0">
+      <div class="table-wrap">
         <table>
-            <thead>
-                <tr>
-                    <th>Order #</th>
-                    <th>Date</th>
-                    <th>Total</th>
-                    <th>Actions</th>
-                </tr>
-            </thead>
-            <tbody id="orderList"></tbody>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="summaryItems">
+            <tr><td colspan="4" class="empty">Loading...</td></tr>
+          </tbody>
         </table>
       </div>
+
+      <div class="summary">
+        <strong>Total: $<span id="summaryTotal">0.00</span></strong>
+        <button id="checkoutBtn" disabled>Place Order</button>
+      </div>
     </section>
-
-    <section class="panel" id="orderDetail">
-        <h2>Order #<span id="detailId"></span></h2>
-        <p>Date: <span id="detailDate"></span></p>
-
-        <div class="table-wrap" tabindex="0">
-          <table>
-              <thead>
-                  <tr>
-                      <th>Product ID</th>
-                      <th>Quantity</th>
-                      <th>Unit Price</th>
-                      <th>Subtotal</th>
-                  </tr>
-              </thead>
-              <tbody id="detailItems"></tbody>
-          </table>
-        </div>
-
-        <h3>Total: $<span id="detailTotal">0.00</span></h3>
-    </section>
-
   </main>
 
-    <script src="../app.js"></script>
-    <script src="orders.js"></script>
+  <dialog id="confirmDialog">
+    <h2>Confirm your order</h2>
+    <p>You are about to place an order for <strong id="confirmCount"></strong> item(s).</p>
+    <p class="big-total">$<span id="confirmTotal">0.00</span></p>
+    <div class="dialog-actions">
+      <button type="button" class="secondary" id="cancelBtn">Cancel</button>
+      <button type="button" id="confirmBtn">Confirm Order</button>
+    </div>
+  </dialog>
 
+  <dialog id="successDialog">
+    <h2>Order placed &#10003;</h2>
+    <p>Your order <strong>#<span id="successId"></span></strong> was saved.</p>
+    <p class="big-total">$<span id="successTotal">0.00</span></p>
+    <div class="dialog-actions">
+      <a class="button secondary" href="/m2_catalog/index.html">Continue Shopping</a>
+      <a class="button" id="successLink" href="/m4_orders/orders.html">View Order</a>
+    </div>
+  </dialog>
+
+  <script src="../app.js"></script>
+  <script src="common.js"></script>
+  <script src="checkout.js"></script>
 </body>
 </html>
